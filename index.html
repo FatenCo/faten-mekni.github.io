@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faten Mekni - Portfolio | Ingénieure Informatique</title>
+    <meta name="description" content="Portfolio de Faten Mekni - Ingénieure en Informatique spécialisée en Big Data, Business Intelligence et Développement Full Stack">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --accent: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 140px 2rem 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 80px 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 4rem;
+            position: relative;
+            padding-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background: var(--light-bg);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .highlight-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .highlight-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .highlight-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Experience Section */
+        #experience {
+            background: white;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.35rem;
+            top: 0;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--primary-color);
+        }
+
+        .timeline-item h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .company {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-item .period {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-item p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--light-bg);
+            color: var(--primary-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Projects Section */
+        #projects {
+            background: var(--light-bg);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+        }
+
+        .project-header h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: white;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: var(--primary-color);
+            background: white;
+            transform: scale(1.05);
+            color: var(--primary-color);
+        }
+
+        /* Certifications */
+        #certifications {
+            background: var(--light-bg);
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateX(5px);
+        }
+
+        .cert-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .cert-card p {
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--dark-bg);
+            color: white;
+        }
+
+        #contact .section-title {
+            color: white;
+        }
+
+        #contact .section-title::after {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            transition: background 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .social-link:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0f1e;
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(15, 23, 42, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+                display: none;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .highlights {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">FM</a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul id="navMenu">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#experience">Expérience</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Faten Mekni</h1>
+            <p class="subtitle">Ingénieure en Informatique</p>
+            <p>Diplômée et spécialisée en Big Data, Business Intelligence & Développement Full Stack<br>
+            Passionnée par l'innovation technologique et l'analyse de données</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Me Contacter</a>
+                <a href="#projects" class="btn btn-outline">Voir mes Projets</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">À Propos</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Ingénieure Informatique Diplômée</h3>
+                    <p>Diplômée en Ingénierie Informatique de l'<strong>École Polytechnique Internationale Privée de Tunis (2025)</strong>, spécialisée en Big Data et Business Intelligence.</p>
+                    <p>Forte d'une expérience diversifiée acquise chez <strong>Thales Research & Technology</strong>, dans le secteur bancaire avec <strong>Albarka Bank</strong>, et dans plusieurs startups, je maîtrise l'ensemble du cycle de développement logiciel et l'analyse de données.</p>
+                    <p>Ma passion pour l'innovation technologique me pousse constamment à relever de nouveaux défis et à contribuer à des projets impactants dans le domaine du Big Data et de l'Intelligence Artificielle.</p>
+                </div>
+                <div class="highlights">
+                    <div class="highlight-item">
+                        <h4>🎯 Full Stack Developer</h4>
+                        <p>Expertise complète en Angular, React, Spring Boot, Node.js et ASP.NET Core</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h4>📊 Big Data & BI</h4>
+                        <p>Maîtrise de Hadoop, Kafka, Spark, Power BI et Talend</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h4>🤖 Intelligence Artificielle</h4>
+                        <p>Expérience en TensorFlow, PyTorch, NLP et Computer Vision</p>
+                    </div>
+                    <div class="highlight-item">
+                        <h4>💼 Secteur Bancaire</h4>
+                        <p>Connaissance approfondie du domaine bancaire et SAP S/4HANA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Expérience Professionnelle</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Ingénieure Full Stack</h3>
+                    <div class="company">Albarka Bank (Tunisie)</div>
+                    <div class="period">Février 2025 - Juillet 2025</div>
+                    <p>Mise en place d'une application web d'automatisation des processus de réconciliation interne des comptes bancaires avec intégration de Business Intelligence pour l'analyse des données financières.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Angular 16</span>
+                        <span class="tech-tag">Spring Boot 3</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">Power BI</span>
+                        <span class="tech-tag">SSIS</span>
+                        <span class="tech-tag">WebSockets</span>
+                        <span class="tech-tag">Spring Security</span>
+                        <span class="tech-tag">Cron Jobs</span>
+                        <span class="tech-tag">Kali Linux</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Développeuse Machine Learning</h3>
+                    <div class="company">Thales Research & Technology (Télétravail)</div>
+                    <div class="period">Juin 2024 - Août 2024</div>
+                    <p>Conception et déploiement d'un système prédictif de Machine Learning pour anticiper les impacts des commits sur le code source et estimer les probabilités de régression.</p>
+                    <p>Entraînement de modèles sur plus de 10 000 commits historiques avec feature engineering avancé, nettoyage de données et analyse approfondie.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">GitHub Actions</span>
+                        <span class="tech-tag">Linux</span>
+                        <span class="tech-tag">Bash</span>
+                        <span class="tech-tag">Jira</span>
+                        <span class="tech-tag">Agile Scrum</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Développeuse Backend .NET</h3>
+                    <div class="company">Confledis (Télétravail)</div>
+                    <div class="period">Août 2023 - Septembre 2023</div>
+                    <p>Conception et développement d'une API REST sécurisée pour la gestion de dossiers clients avec authentification JWT et gestion des rôles utilisateurs.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">ASP.NET Core</span>
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">SQL Server</span>
+                        <span class="tech-tag">Entity Framework Core</span>
+                        <span class="tech-tag">JWT Authentication</span>
+                        <span class="tech-tag">Swagger</span>
+                        <span class="tech-tag">Git</span>
+                        <span class="tech-tag">Agile Scrum</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Développeuse Full Stack</h3>
+                    <div class="company">Capit (Tunis, Tunisie)</div>
+                    <div class="period">Juin 2023 - Juillet 2023</div>
+                    <p>Développement d'un comparateur de prix en ligne avec interface responsive et API RESTful performante utilisant les technologies Angular et Spring Boot.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Angular 15</span>
+                        <span class="tech-tag">Spring Boot 3</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">API RESTful</span>
+                        <span class="tech-tag">Git</span>
+                        <span class="tech-tag">Trello</span>
+                        <span class="tech-tag">Agile Scrum</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Développeuse Full Stack</h3>
+                    <div class="company">Crococoder (Tunis, Tunisie)</div>
+                    <div class="period">Décembre 2022 - Février 2023</div>
+                    <p>Développement d'une application web de réservation de lavage de voiture avec gestion complète des rendez-vous et système de paiement.</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Angular 8</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">API RESTful</span>
+                        <span class="tech-tag">Git</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projets Académiques</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>🚗 Reconnaissance Automatique de Plaques</h3>
+                    </div>
+                    <div class="project-content">
+                        <p>Système de reconnaissance automatique de plaques d'immatriculation utilisant YOLOv8 pour la détection et EasyOCR pour l'extraction de texte avec traitement d'images OpenCV.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">YOLOv8</span>
+                            <span class="tech-tag">EasyOCR</span>
+                            <span class="tech-tag">OpenCV</span>
+                            <span class="tech-tag">Deep Learning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>💬 Chatbot Intelligent</h3>
+                    </div>
+                    <div class="project-content">
+                        <p>Application de chatbot intelligent utilisant le NLP et PyTorch pour comprendre et répondre aux requêtes utilisateurs en langage naturel.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">NLP</span>
+                            <span class="tech-tag">Tkinter</span>
+                            <span class="tech-tag">Neural Networks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>📸 Image Captioning</h3>
+                    </div>
+                    <div class="project-content">
+                        <p>Génération automatique de descriptions d'images en utilisant le dataset Flickr8k et des modèles de deep learning avancés avec évaluation BLEU.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">NLTK</span>
+                            <span class="tech-tag">BLEU</span>
+                            <span class="tech-tag">OpenCV</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>💳 Analyse et Décision de Crédit</h3>
+                    </div>
+                    <div class="project-content">
+                        <p>Système d'analyse et de décision de crédit utilisant le machine learning pour prédire les risques de défaut de paiement avec interface Flask.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Scikit-learn</span>
+                            <span class="tech-tag">Pandas</span>
+                            <span class="tech-tag">Flask</span>
+                            <span class="tech-tag">NumPy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>📊 Système ETL</h3>
+                    </div>
+                    <div class="project-content">
+                        <p>Développement d'un système ETL complet pour l'intégration et l'analyse de données avec visualisation Power BI et transformation Talend.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Talend</span>
+                            <span class="tech-tag">Power BI</span>
+                            <span class="tech-tag">SQL Server</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">SSIS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>😊 Prédiction Satisfaction Client</h3>
+                    </div>
+                    <div class="project-content">
+                        <p>Analyse de données massives avec Apache Spark pour prédire la satisfaction client et optimiser l'expérience utilisateur avec ML.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Apache Spark</span>
+                            <span class="tech-tag">Apache Pig</span>
+                            <span class="tech-tag">Apache Hive</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Machine Learning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Compétences Techniques</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>💻 Langages de Programmation</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">Java</span>
+                        <span class="skill-item">C#</span>
+                        <span class="skill-item">C</span>
+                        <span class="skill-item">C++</span>
+                        <span class="skill-item">R</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🎨 Frontend Development</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Angular</span>
+                        <span class="skill-item">React</span>
+                        <span class="skill-item">HTML5/CSS3</span>
+                        <span class="skill-item">RxJS</span>
+                        <span class="skill-item">WebSockets</span>
+                        <span class="skill-item">Figma</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>⚙️ Backend Development</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Spring Boot</span>
+                        <span class="skill-item">Node.js</span>
+                        <span class="skill-item">Express.js</span>
+                        <span class="skill-item">ASP.NET Core</span>
+                        <span class="skill-item">API RESTful</span>
+                        <span class="skill-item">Spring Security</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🗄️ Bases de Données</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">MySQL</span>
+                        <span class="skill-item">PostgreSQL</span>
+                        <span class="skill-item">MongoDB</span>
+                        <span class="skill-item">SQL Server</span>
+                        <span class="skill-item">Redis</span>
+                        <span class="skill-item">Neo4j</span>
+                        <span class="skill-item">HBase</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🤖 IA & Machine Learning</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">TensorFlow</span>
+                        <span class="skill-item">PyTorch</span>
+                        <span class="skill-item">Scikit-learn</span>
+                        <span class="skill-item">Keras</span>
+                        <span class="skill-item">NLP</span>
+                        <span class="skill-item">Computer Vision</span>
+                        <span class="skill-item">Deep Learning</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>📊 Big Data & BI</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Hadoop</span>
+                        <span class="skill-item">Apache Kafka</span>
+                        <span class="skill-item">Apache Spark</span>
+                        <span class="skill-item">Apache Hive</span>
+                        <span class="skill-item">Apache Pig</span>
+                        <span class="skill-item">Power BI</span>
+                        <span class="skill-item">Talend</span>
+                        <span class="skill-item">Flume</span>
+                        <span class="skill-item">Sqoop</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>🔧 DevOps & Outils</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">Git</span>
+                        <span class="skill-item">GitHub Actions</span>
+                        <span class="skill-item">Jira</span>
+                        <span class="skill-item">Linux</span>
+                        <span class="skill-item">Bash</span>
+                        <span class="skill-item">Agile Scrum</span>
+                        <span class="skill-item">Trello</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>💼 ERP & Business Intelligence</h3>
+                    <div class="skill-list">
+                        <span class="skill-item">SAP S/4HANA</span>
+                        <span class="skill-item">SSIS</span>
+                        <span class="skill-item">SSMS</span>
+                        <span class="skill-item">Power BI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications & Formations</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <h4>🎓 Certification SAP S/4HANA</h4>
+                    <p>Paramétrage et Métiers</p>
+                </div>
+                <div class="cert-card">
+                    <h4>⭐ JavaScript IT Specialist</h4>
+                    <p>Certiport - Certification internationale</p>
+                </div>
+                <div class="cert-card">
+                    <h4>🐍 Python IT Specialist</h4>
+                    <p>Certiport - Certification internationale</p>
+                </div>
+                <div class="cert-card">
+                    <h4>☕ Java IT Specialist</h4>
+                    <p>Certiport - Certification internationale</p>
+                </div>
+                <div class="cert-card">
+                    <h4>💻 Formation Full Stack JavaScript</h4>
+                    <p>Crococoder - Formation intensive</p>
+                </div>
+                <div class="cert-card">
+                    <h4>🇫🇷 DELF B2</h4>
+                    <p>Français - Niveau intermédiaire avancé</p>
+                </div>
+                <div class="cert-card">
+                    <h4>🇬🇧 IELTS/Aptis B2</h4>
+                    <p>Anglais - Niveau intermédiaire avancé</p>
+                </div>
+                <div class="cert-card">
+                    <h4>🇩🇪 Niveau A2</h4>
+                    <p>Allemand - Niveau élémentaire</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Me Contacter</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Restons en Contact</h3>
+                    <p>N'hésitez pas à me contacter pour toute opportunité professionnelle ou collaboration sur des projets innovants.</p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            <a href="mailto:fatenmekni092@gmail.com">fatenmekni092@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <strong>Téléphone</strong><br>
+                            <a href="tel:+21625676368">+216 25 676 368</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Localisation</strong><br>
+                            El Aouina, Tunis, Tunisie
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/faten-mekni-066690264" target="_blank" class="social-link" title="LinkedIn">in</a>
+                        <a href="https://github.com/FatenCo" target="_blank" class="social-link" title="GitHub">GH</a>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h3>Disponibilité</h3>
+                    <p style="font-size: 1.1rem; line-height: 2;">
+                        ✅ <strong>Ouverte aux opportunités</strong><br>
+                        🎓 <strong>Diplômée en Ingénierie Informatique (2025)</strong><br>
+                        💼 <strong>Intéressée par :</strong> Full Stack, Data Engineering, Business Intelligence, SAP<br>
+                        🌍 <strong>Mobilité :</strong> Tunisie et International<br>
+                        📄 <strong>CV disponible sur demande</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Faten Mekni - Tous droits réservés</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Portfolio développé avec passion ❤️</p>
+    </footer>
+
+    <script>
+        // Menu toggle for mobile
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Change nav background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(15, 23, 42, 1)';
+            } else {
+                nav.style.background = 'rgba(15, 23, 42, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
